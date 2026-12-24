@@ -2,7 +2,7 @@
 국민체육진흥공단 공공데이터 여러 API를 한 번에 받는 스크립트
 
 사용법:
-1. 아래 SERVICE_KEY 에 네 인증키를 붙여넣어
+1. 환경변수 KSPO_SERVICE_KEY 에 인증키를 설정해 (코드에 직접 적지 말 것)
 2. APIS 리스트에 받고 싶은 API를 하나씩 추가
    - name: 저장될 파일 이름 (확장자 없이)
    - endpoint: 개발계정 상세 페이지의 "End Point" + "상세기능" 주소를 합친 값
@@ -20,9 +20,8 @@ import json
 import time
 import os
 
-# ↓↓↓ 여기에 네 인증키 붙여넣기 ↓↓↓
-SERVICE_KEY = "12d5b503cc1a072544a255853a2697df7f8927f0541f9a4a8c13186aa3fe8fee"
-# ↑↑↑ 여기에 네 인증키 붙여넣기 ↑↑↑
+# 인증키는 환경변수에서 읽음
+SERVICE_KEY = os.environ.get("KSPO_SERVICE_KEY", "")
 
 ROWS_PER_PAGE = 1000
 
@@ -111,8 +110,8 @@ def fetch_all(name: str, endpoint: str, extra_params: dict):
 
 
 def main():
-    if SERVICE_KEY == "여기에_인증키_붙여넣기":
-        print("먼저 스크립트 안의 SERVICE_KEY 값을 네 인증키로 바꿔줘.")
+    if not SERVICE_KEY:
+        print("먼저 환경변수 KSPO_SERVICE_KEY 를 설정해줘.")
         return
 
     for api in APIS:

@@ -19,7 +19,7 @@ async function assertOwner(supabase, id, participantId) {
 
 export async function PATCH(request, { params }) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const { title, message, participantId, maxMembers } = await request.json();
     if (typeof participantId !== "string" || participantId.length < 8) {
       return Response.json({ error: "참여자 정보를 확인할 수 없어요." }, { status: 400 });
@@ -61,7 +61,7 @@ export async function PATCH(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
-    const { id } = params;
+    const { id } = await params;
     const { searchParams } = new URL(request.url);
     const participantId = searchParams.get("participantId");
     if (typeof participantId !== "string" || participantId.length < 8) {
