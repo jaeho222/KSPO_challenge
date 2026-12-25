@@ -11,7 +11,7 @@ export default function MatchList({ items }: { items: Match[] }) {
         return (
           <li key={f.id}>
             <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] bg-panel sm:grid-cols-[8.5rem_minmax(0,1fr)]">
-              <FloorTile sport={sport} sizes="150px" className="min-h-[6.5rem]" />
+              <FloorTile sport={sport} linesOnly className="min-h-[6.5rem]" />
               <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3">
                 <div className="min-w-0">
                   <h3 className="sign text-[1.5rem]">

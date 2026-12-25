@@ -37,7 +37,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <ul className="mt-3 space-y-[3px]">
               {found.items.map((f) => (
                 <li key={f.id} className="relative grid grid-cols-[4.6rem_minmax(0,1fr)] items-center gap-x-4 bg-panel pr-4 hover:outline-[3px] hover:-outline-offset-[3px] hover:outline-ink sm:grid-cols-[6rem_minmax(0,1fr)_auto]">
-                  <FloorTile sport={f.sport} sizes="110px" className="row-span-2 h-full min-h-[5rem] sm:row-span-1" />
+                  <FloorTile sport={f.sport} linesOnly className="row-span-2 h-full min-h-[5rem] sm:row-span-1" />
                   <div className="pt-2.5 sm:py-3">
                     <Link href={`/f/${f.id}`} className="text-[1.15rem] font-bold after:absolute after:inset-0">
                       {f.name}
