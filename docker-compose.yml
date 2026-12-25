@@ -1,0 +1,47 @@
+x-backend: &backend
+  build: ./backend
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://kspo:kspo@db:5432/kspo
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: kspo, POSTGRES_PASSWORD: kspo, POSTGRES_DB: kspo }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kspo"]
+      interval: 2s
+      retries: 30
+
+  # 표를 만들고 공공데이터를 적재한 뒤 끝난다. 바뀐 것이 없으면 바로 끝난다.
+  etl:
+    <<: *backend
+    command: sh -c "alembic upgrade head && python -m etl.run"
+    environment: { <<: *env, RAW_DIR: /raw }
+    volumes: ["./data/raw:/raw:ro"]
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    <<: *backend
+    environment:
+      <<: *env
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-haiku-5-5}
+      DAILY_BUDGET_USD: ${DAILY_BUDGET_USD:-0.5}
+      CLIENT_HASH_SALT: ${CLIENT_HASH_SALT:-local-only}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      WRITES_PER_HOUR: ${WRITES_PER_HOUR:-40}
+    depends_on: { etl: { condition: service_completed_successfully } }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      retries: 20
+
+  web:
+    build: ./frontend
+    environment: { API_URL: "http://api:8000" }
+    ports: ["127.0.0.1:${PORT:-3000}:3000"]
+    depends_on: { api: { condition: service_healthy } }
+
+volumes:
+  db:

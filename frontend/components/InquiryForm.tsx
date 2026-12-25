@@ -42,7 +42,7 @@ export default function InquiryForm({ facilityId, facility, courses }: { facilit
               setSaved(
                 await call<Inquiry>("/inquiries", "POST", {
                   facility_id: facilityId,
-                  course_name: form.get("course"),
+                  course_name: form.get("course") ?? "",
                   phone: form.get("phone"),
                   message: form.get("message"),
                   agreed: form.get("agreed") === "on",

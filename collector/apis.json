@@ -1,0 +1,11 @@
+{
+  "courses": "https://apis.data.go.kr/B551014/SRVC_OD_API_FACIL_COURSE/todz_api_facil_course_i",
+  "video_guide": "https://apis.data.go.kr/B551014/SRVC_TODZ_VDO_PKG/TODZ_VDO_TRNG_GUIDE_I",
+  "facilities": "",
+  "disability_facilities": "",
+  "disability_courses": "",
+  "video_rehab": "",
+  "video_routine": "",
+  "video_weekly": "",
+  "video_measure": ""
+}

@@ -59,7 +59,7 @@ async def invalid_input(_: Request, error: RequestValidationError) -> JSONRespon
         message = str(e["ctx"]["error"]) if e["type"] == "value_error" else "값을 확인해 주세요."
         problems.append({"field": ".".join(str(p) for p in e["loc"][1:]), "message": message})
     first = problems[0]
-    detail = first["message"] if first["message"] != "값을 확인해 주세요." else f"{first['field']} 값을 확인해 주세요."
+    detail = first["message"] if first["message"] != "값을 확인해 주세요." else "입력한 값을 다시 확인해 주세요."
     return JSONResponse({"detail": detail, "problems": problems}, status_code=422)
 
 
@@ -259,9 +259,11 @@ def search(
     whole = [Facility.active, *(_name_like(w) for w in q.split())]
     match = or_(_all(narrowed), _all(whole))
     total = session.scalar(select(func.count()).select_from(Facility).where(match))
-    n_courses = select(func.count()).where(Course.facility_id == Facility.id).scalar_subquery()
+    counts = select(Course.facility_id, func.count().label("n")).group_by(Course.facility_id).subquery()
+    n_courses = func.coalesce(counts.c.n, 0)
     rows = session.execute(
         select(Facility, n_courses)
+        .outerjoin(counts, counts.c.facility_id == Facility.id)
         .where(match)
         .order_by(_all(whole).desc(), (n_courses > 0).desc(), Facility.name, Facility.id)
         .offset((page - 1) * PAGE)
