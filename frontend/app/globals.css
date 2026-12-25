@@ -1,71 +1,73 @@
 @import "tailwindcss";
 
-/* 색 원칙은 docs/brand.md. 검정이 구조, 주황은 "지금"과 강조에만 쓴다. 고대비 화면에는 주황이 없다. */
+/* 색과 모양의 이유는 docs/brand.md. 종목 바닥색은 lib/floors.ts에만 있다. */
 :root {
+  /* light */
   --paper: #ffffff;
-  --panel: #f4f4f4;
-  --ink: #101010;
-  --mute: #555555;
-  --line: #8c8c8c;
-  --hair: #d9d9d9;
-  --solid: #111111;
+  --panel: #f2f3f4;
+  --ink: #15171a;
+  --mute: #50565e;
+  --line: #858b93;
+  --hair: #d3d7db;
+  --track: #c8321f;
+  --on-track: #ffffff;
+  --solid: #15171a;
   --on-solid: #ffffff;
-  --point: #e8873a;
-  --point-ink: #9d4e14;
-  --point-soft: #fdece0;
-  --on-point: #101010;
-  --bad: #b3261e;
+  --bad: #a92a1a;
+  --yellow: #f5b700;
+  --teal: #2ba6a0;
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --paper: #141414;
-  --panel: #202020;
-  --ink: #f5f5f5;
-  --mute: #b8b8b8;
-  --line: #7a7a7a;
-  --hair: #3a3a3a;
-  --solid: #f5f5f5;
-  --on-solid: #101010;
-  --point: #f0a15f;
-  --point-ink: #f0a15f;
-  --point-soft: #33241a;
-  --bad: #ff9b91;
+  /* dark */
+  --paper: #121417;
+  --panel: #1e2226;
+  --ink: #f4f5f6;
+  --mute: #b4bac1;
+  --line: #7d858e;
+  --hair: #363c43;
+  --track: #c8321f;
+  --on-track: #ffffff;
+  --solid: #f4f5f6;
+  --on-solid: #15171a;
+  --bad: #ff9b8c;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] {
-    --paper: #141414;
-    --panel: #202020;
-    --ink: #f5f5f5;
-    --mute: #b8b8b8;
-    --line: #7a7a7a;
-    --hair: #3a3a3a;
-    --solid: #f5f5f5;
-    --on-solid: #101010;
-    --point: #f0a15f;
-    --point-ink: #f0a15f;
-    --point-soft: #33241a;
-    --bad: #ff9b91;
+    /* dark */
+    --paper: #121417;
+    --panel: #1e2226;
+    --ink: #f4f5f6;
+    --mute: #b4bac1;
+    --line: #7d858e;
+    --hair: #363c43;
+    --track: #c8321f;
+    --on-track: #ffffff;
+    --solid: #f4f5f6;
+    --on-solid: #15171a;
+    --bad: #ff9b8c;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="contrast"] {
+  /* contrast */
   --paper: #000000;
   --panel: #000000;
   --ink: #ffffff;
   --mute: #ffffff;
   --line: #ffffff;
   --hair: #ffffff;
+  --track: #ffffff;
+  --on-track: #000000;
   --solid: #ffffff;
   --on-solid: #000000;
-  --point: #ffffff;
-  --point-ink: #ffffff;
-  --point-soft: #000000;
-  --on-point: #000000;
   --bad: #ffffff;
+  --yellow: #ffffff;
+  --teal: #ffffff;
   color-scheme: dark;
 }
 
@@ -74,30 +76,32 @@
     --mute: var(--ink);
     --hair: var(--ink);
     --line: var(--ink);
-    --point-ink: var(--ink);
   }
 }
 
 @theme inline {
   --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-sign: "Do Hyeon", "Pretendard Variable", sans-serif;
+  --font-num: "Saira Condensed", "Pretendard Variable", sans-serif;
   --color-paper: var(--paper);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-line: var(--line);
   --color-hair: var(--hair);
+  --color-track: var(--track);
+  --color-on-track: var(--on-track);
   --color-solid: var(--solid);
   --color-on-solid: var(--on-solid);
-  --color-point: var(--point);
-  --color-point-ink: var(--point-ink);
-  --color-point-soft: var(--point-soft);
-  --color-on-point: var(--on-point);
   --color-bad: var(--bad);
+  --color-yellow: var(--yellow);
+  --color-teal: var(--teal);
 }
 
 /* 크기는 모두 rem이라 글자 크기 설정 하나로 화면 전체가 함께 커진다. */
 html {
   font-size: 106.25%;
+  scroll-padding-top: 1rem;
 }
 html[data-size="large"] {
   font-size: 125%;
@@ -131,56 +135,113 @@ button:disabled {
   box-shadow: 0 0 0 2px var(--paper);
 }
 
-/* 로고 호랑이의 줄무늬. 머리글과 시간표의 "지금" 줄에만 쓴다. */
-.stripes {
-  background: repeating-linear-gradient(-45deg, var(--ink) 0 9px, var(--paper) 9px 18px);
-}
-
 @layer components {
+  /* 제목은 체육관 벽의 안내 글씨. Do Hyeon은 굵기가 하나라 더 굵히지 않는다. */
+  .sign {
+    @apply font-sign font-normal leading-[1.15] tracking-[-0.01em];
+  }
+  /* 시각과 금액은 전광판 숫자 */
+  .num {
+    @apply font-num font-semibold leading-none tabular-nums;
+  }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-[3px] border-2 border-solid bg-solid px-4 py-1.5 font-bold text-on-solid;
+    @apply inline-flex min-h-12 items-center justify-center bg-track px-5 py-2 text-[1.05rem] font-bold text-on-track;
   }
   .btn:hover {
-    @apply underline underline-offset-4;
+    @apply underline decoration-2 underline-offset-4;
   }
   .btn:disabled {
-    @apply border-line bg-panel text-mute no-underline;
+    @apply bg-panel text-mute no-underline;
   }
   .btn-line {
-    @apply inline-flex min-h-11 items-center justify-center rounded-[3px] border border-line bg-paper px-3.5 py-1.5 font-semibold text-ink;
+    @apply inline-flex min-h-11 items-center justify-center border-2 border-ink bg-paper px-4 py-1.5 font-bold text-ink;
   }
   .btn-line:hover {
-    @apply border-ink underline underline-offset-4;
+    @apply bg-solid text-on-solid;
+  }
+  .btn-line:disabled {
+    @apply border-line bg-panel text-mute;
   }
   .btn-text {
-    @apply inline-flex min-h-9 items-center text-[0.9rem] text-mute underline underline-offset-4 hover:text-ink;
+    @apply inline-flex min-h-10 items-center text-mute underline underline-offset-4 hover:text-ink hover:decoration-2;
   }
   .field {
-    @apply min-h-11 w-full rounded-[3px] border border-line bg-paper px-3 py-2 text-ink placeholder:text-mute;
+    @apply min-h-12 w-full border-2 border-line bg-paper px-3 py-2 text-ink placeholder:text-mute hover:border-ink;
   }
   .link {
     @apply underline decoration-line underline-offset-4 hover:decoration-ink hover:decoration-2;
   }
-  .rule {
-    @apply border-t-2 border-ink pt-3;
-  }
   .page {
-    @apply mx-auto w-full max-w-[72rem] px-4;
+    @apply mx-auto w-full max-w-[78rem] px-4 sm:px-6;
   }
-  /* 고르기 상자. 체크 표시와 굵은 테두리로 알리고 색에만 기대지 않는다. */
+  /* 고르기. 체크 표시와 굵은 선으로 알리고 색에만 기대지 않는다. */
   .pick {
-    @apply relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[3px] border border-line px-3 py-1.5;
+    @apply relative inline-flex min-h-11 cursor-pointer items-center gap-2 border-2 border-hair px-3 py-1.5 hover:border-ink;
   }
   .pick input {
-    @apply size-[1.1rem] shrink-0 accent-[var(--ink)];
+    @apply size-[1.15rem] shrink-0 accent-[var(--track)];
   }
   .pick:has(input:checked) {
-    @apply border-ink font-bold shadow-[inset_0_0_0_1px_var(--ink)];
+    @apply border-track bg-panel font-bold;
   }
   .pick:has(input:focus-visible) {
     outline: 3px solid var(--ink);
     outline-offset: 2px;
   }
+  /* 꼭 읽어야 할 안내 */
+  .notice {
+    @apply border-l-[6px] border-yellow bg-panel px-4 py-3 font-semibold;
+  }
+}
+
+/* 바닥색을 쓰는 면. 고대비 화면에서는 검은 바탕에 흰 선만 남는다. */
+.floor {
+  background: var(--floor);
+  color: var(--on-floor);
+}
+/* 선 굵기는 바닥 크기와 상관없이 같다 */
+.lines path {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 3px;
+}
+.art {
+  stroke: currentColor;
+  fill: none;
+}
+[data-theme="contrast"] .floor {
+  background: #000000;
+  color: #ffffff;
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+[data-theme="contrast"] .bg-panel {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+[data-theme="contrast"] .photo {
+  display: none;
+}
+[data-theme="dark"] .photo {
+  filter: brightness(0.78);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="auto"] .photo {
+    filter: brightness(0.78);
+  }
+}
+
+/* 움직임은 하나뿐이다. 찾기를 누르면 코트 선이 한 번 그려진다. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw path {
+  stroke-dasharray: 1;
+  animation: draw 0.42s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {

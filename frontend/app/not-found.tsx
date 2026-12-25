@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="page pt-10">
-      <h1 className="text-[1.6rem] font-extrabold">찾는 화면이 없어요</h1>
+      <h1 className="sign text-[2.4rem]">찾는 화면이 없어요</h1>
       <p className="mt-2">주소가 바뀌었거나 지워진 글이에요.</p>
       <p className="mt-4 flex gap-2">
         <Link href="/" className="btn">

@@ -9,11 +9,14 @@ export default function RegionPicker({
   value,
   onChange,
   allowSido = false,
+  bare = false,
 }: {
   regions: Region[];
   value: string | null;
   onChange: (region: string | null) => void;
   allowSido?: boolean;
+  /** 이름표를 눈에 보이지 않게 둔다 */
+  bare?: boolean;
 }) {
   const id = useId();
   const current = regions.find((r) => r.name === value);
@@ -24,7 +27,7 @@ export default function RegionPicker({
   return (
     <div className="grid grid-cols-2 gap-2">
       <div>
-        <label htmlFor={`${id}-sido`} className="mb-1 block text-[0.9rem]">
+        <label htmlFor={`${id}-sido`} className={bare ? "sr-only" : "mb-1 block text-[0.95rem]"}>
           시·도
         </label>
         <select
@@ -45,7 +48,7 @@ export default function RegionPicker({
         </select>
       </div>
       <div>
-        <label htmlFor={`${id}-sigungu`} className="mb-1 block text-[0.9rem]">
+        <label htmlFor={`${id}-sigungu`} className={bare ? "sr-only" : "mb-1 block text-[0.95rem]"}>
           시·군·구
         </label>
         <select

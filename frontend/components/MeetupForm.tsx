@@ -14,7 +14,7 @@ export default function MeetupForm({ region }: { region: string }) {
     <details>
       <summary className="btn list-none">모임 만들기</summary>
       <form
-        className="mt-4 grid gap-4 border border-line p-4 sm:grid-cols-2"
+        className="mt-4 grid gap-4 bg-panel p-5 sm:grid-cols-2"
         onSubmit={async (e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);

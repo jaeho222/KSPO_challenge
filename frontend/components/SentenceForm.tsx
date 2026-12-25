@@ -20,10 +20,10 @@ export default function SentenceForm({ busy, onSend }: { busy?: boolean; onSend?
         router.push("/find");
       }}
     >
-      <label htmlFor="sentence" className="mb-1 block font-bold">
+      <label htmlFor="sentence" className="sign mb-1.5 block text-[1.35rem]">
         누가, 언제, 어디서 할지 말하듯 적어 주세요
       </label>
-      <div className="flex flex-col gap-2 sm:flex-row">
+      <div className="flex flex-col gap-2 sm:flex-row sm:gap-0">
         <input
           id="sentence"
           className="field sm:flex-1"
@@ -38,7 +38,7 @@ export default function SentenceForm({ busy, onSend }: { busy?: boolean; onSend?
           {busy ? "읽는 중" : "조건으로 바꾸기"}
         </button>
       </div>
-      <p id="sentence-help" className="mt-1 text-[0.9rem] text-mute">
+      <p id="sentence-help" className="mt-1 text-[0.95rem] text-mute">
         이름이나 전화번호는 적지 마세요. 읽은 조건은 다음에 보여드리고, 직접 고칠 수 있어요.
       </p>
     </form>

@@ -69,5 +69,8 @@ export const relaxText = (field: string, count: number, c: Conditions) =>
     ? `${c.region?.split(" ")[0]} 전체로 넓히면 ${count}곳`
     : `${FIELD_LABEL[field] ?? field} 조건을 빼면 ${count}곳`;
 
+/** 첫 화면 찾기 창의 요일 묶음 */
+export const DAY_GROUPS: Record<string, number[]> = { 평일: [0, 1, 2, 3, 4], 주말: [5, 6] };
+
 export { DAYS };
 export type { Conditions, Interpretation };

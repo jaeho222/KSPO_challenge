@@ -32,8 +32,8 @@ export default function ViewSettings({ initial }: { initial: View }) {
 
   return (
     <details ref={box} className="relative">
-      <summary className="btn-line list-none">글자와 화면</summary>
-      <div className="absolute right-0 z-40 mt-1 w-[min(19rem,calc(100vw-2rem))] border-2 border-ink bg-paper p-4">
+      <summary className="btn-text list-none">글자와 화면</summary>
+      <div className="absolute right-0 z-40 mt-1 w-[min(19rem,calc(100vw-2rem))] border-[3px] border-ink bg-paper p-4">
         <Choices legend="글자 크기" name="size" options={SIZES} value={view.size} onChange={(size) => change({ ...view, size })} />
         <div className="h-4" />
         <Choices legend="화면" name="theme" options={THEMES} value={view.theme} onChange={(theme) => change({ ...view, theme })} />

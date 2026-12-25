@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Clip from "./Clip";
+import PageHead from "./PageHead";
 import { call, messageOf } from "@/lib/client";
 import { AGES, GOALS, PAINS, type Conditions } from "@/lib/conditions";
 import { saveConditions, useConditions } from "@/lib/store";
@@ -30,13 +31,15 @@ export default function ExerciseGuide() {
   };
   const d = got.data;
   return (
-    <div className="page pt-5">
-      <h1 className="text-[1.6rem] font-extrabold">집에서 따라 할 운동 영상</h1>
-      <p className="mt-1 text-mute">국민체력100이 만든 영상이에요. 고른 내용은 이 기기에만 저장돼요.</p>
+    <>
+    <PageHead floor="요가" title="집에서 따라 할 운동 영상">
+      <p>국민체력100이 만든 영상이에요. 고른 내용은 이 기기에만 저장돼요.</p>
+    </PageHead>
+    <div className="page pt-7">
 
-      <section aria-label="맞춤 조건" className="mt-4 grid gap-x-8 gap-y-4 border-y-2 border-ink py-4 md:grid-cols-[9rem_auto_1fr]">
+      <section aria-label="맞춤 조건" className="grid gap-x-8 gap-y-5 md:grid-cols-[9rem_auto_1fr]">
         <label className="block">
-          <span className="mb-1.5 block font-extrabold">나이</span>
+          <span className="sign mb-2 block text-[1.3rem]">나이</span>
           <select className="field" value={c.age ?? ""} onChange={(e) => saveConditions({ ...c, age: (e.target.value || null) as Conditions["age"] })}>
             <option value="">상관없음</option>
             {AGES.map((a) => (
@@ -55,13 +58,13 @@ export default function ExerciseGuide() {
       ) : null}
       {!d ? <p className="mt-6">{got.error ? "" : "영상을 불러오고 있어요."}</p> : null}
       {d ? (
-        <div className="mt-6 space-y-10">
+        <div className="mt-10 space-y-14">
           {d.rehab.length ? (
             <section aria-labelledby="rehab">
-              <h2 id="rehab" className="text-[1.3rem] font-extrabold">
+              <h2 id="rehab" className="sign text-[1.9rem]">
                 불편한 곳을 위한 표준운동
               </h2>
-              <p className="mt-2 border-2 border-ink p-3 font-semibold">
+              <p className="notice mt-3">
                 하다가 아프면 바로 멈추고 의사나 물리치료사와 상의해 주세요. 치료를 대신하는 영상이 아니에요.
               </p>
               <Groups groups={d.rehab} />
@@ -69,7 +72,7 @@ export default function ExerciseGuide() {
           ) : null}
           {d.routine_topic && d.routine.length ? (
             <section aria-labelledby="routine">
-              <h2 id="routine" className="text-[1.3rem] font-extrabold">
+              <h2 id="routine" className="sign text-[1.9rem]">
                 {d.routine_topic} 순서대로 따라 하기
               </h2>
               <Groups groups={d.routine} />
@@ -77,7 +80,7 @@ export default function ExerciseGuide() {
           ) : null}
           {d.guide.length ? (
             <section aria-labelledby="guide">
-              <h2 id="guide" className="text-[1.3rem] font-extrabold">
+              <h2 id="guide" className="sign text-[1.9rem]">
                 목적별 운동 방법
               </h2>
               <Groups groups={d.guide} />
@@ -85,14 +88,14 @@ export default function ExerciseGuide() {
           ) : null}
           {d.weekly.length ? (
             <section aria-labelledby="weekly">
-              <h2 id="weekly" className="text-[1.3rem] font-extrabold">
+              <h2 id="weekly" className="sign text-[1.9rem]">
                 이번 주 표준 운동({d.week})
               </h2>
               <p className="text-mute">4주 과정을 한 주씩 돌아가며 보여드려요. 한 영상에 순서대로 들어 있어요.</p>
-              <div className="mt-3 grid gap-x-8 border-t border-ink md:grid-cols-3">
+              <div className="mt-4 grid gap-[3px] md:grid-cols-3">
                 {d.weekly.map((g) => (
-                  <div key={g.title} className="border-b border-hair py-3">
-                    <h3 className="font-extrabold">{g.title}</h3>
+                  <div key={g.title} className="bg-panel px-5 py-4">
+                    <h3 className="sign text-[1.3rem]">{g.title}</h3>
                     <ol className="mt-1 list-inside list-decimal">
                       {g.videos.map((v) => (
                         <li key={v.id}>{v.title}</li>
@@ -109,13 +112,14 @@ export default function ExerciseGuide() {
         </div>
       ) : null}
     </div>
+    </>
   );
 }
 
 function Picks({ legend, options, on, flip }: { legend: string; options: [string, string][]; on: string[]; flip: (v: string) => void }) {
   return (
     <fieldset>
-      <legend className="mb-1.5 font-extrabold">{legend}</legend>
+      <legend className="sign mb-2 text-[1.3rem]">{legend}</legend>
       <div className="flex flex-wrap gap-1.5">
         {options.map(([v, label]) => (
           <label key={v} className="pick">
@@ -130,15 +134,15 @@ function Picks({ legend, options, on, flip }: { legend: string; options: [string
 
 function Groups({ groups }: { groups: VideoGroup[] }) {
   return groups.map((g) => (
-    <div key={g.title} className="mt-4">
-      <h3 className="font-extrabold">{g.title}</h3>
+    <div key={g.title} className="mt-5">
+      <h3 className="sign text-[1.3rem]">{g.title}</h3>
       {g.why ? <p className="text-[0.95rem] text-mute">{g.why}</p> : null}
-      <ul className="mt-1 grid gap-x-8 border-t border-ink md:grid-cols-2">
+      <ul className="mt-2 grid gap-[3px] md:grid-cols-2">
         {g.videos.map((v) => (
-          <li key={v.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-hair py-3">
+          <li key={v.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-panel px-4 py-3.5">
             <p className="min-w-0 flex-1 basis-40">
               <b>{v.title}</b>
-              <span className="block text-[0.9rem] text-mute">
+              <span className="block text-[0.95rem] text-mute">
                 {[v.part, v.tool ? `준비물 ${v.tool}` : "", v.place].filter(Boolean).join(", ") || v.description}
               </span>
             </p>

@@ -42,7 +42,7 @@ export default function Reviews({ facilityId, initial }: { facilityId: string; i
 
   return (
     <section aria-labelledby="reviews">
-      <h2 id="reviews" className="text-[1.3rem] font-extrabold">
+      <h2 id="reviews" className="sign text-[1.8rem]">
         이용 후기 {data?.count ? `${data.count}개` : ""}
       </h2>
       {data?.average ? <p className="mt-1">5점 만점에 평균 {data.average.toFixed(1)}점</p> : null}
@@ -55,14 +55,14 @@ export default function Reviews({ facilityId, initial }: { facilityId: string; i
         </p>
       ) : null}
       {data?.items.length ? (
-        <ul className="mt-3 divide-y divide-hair border-y border-ink">
+        <ul className="mt-3 space-y-[3px]">
           {data.items.map((r) => (
-            <li key={r.id} className="py-3">
+            <li key={r.id} className="bg-panel px-4 py-3">
               <p>
                 <b>
                   {r.rating}점, {SCORES.find(([n]) => n === r.rating)?.[1]}
                 </b>{" "}
-                <span className="text-[0.9rem] text-mute">{dateText(r.created_at)}</span>
+                <span className="text-[0.95rem] text-mute">{dateText(r.created_at)}</span>
               </p>
               {r.text ? <p className="mt-1 whitespace-pre-line">{r.text}</p> : null}
               {r.tags.length ? <p className="mt-1 text-[0.95rem]">접근성: {r.tags.join(", ")}</p> : null}
@@ -75,7 +75,7 @@ export default function Reviews({ facilityId, initial }: { facilityId: string; i
                   내 후기 지우기
                 </button>
               ) : r.reported ? (
-                <p className="text-[0.9rem] text-mute">신고한 후기예요</p>
+                <p className="text-[0.95rem] text-mute">신고한 후기예요</p>
               ) : (
                 <button className="btn-text" disabled={busy} onClick={() => confirm("욕설, 광고, 사생활이 담긴 후기인가요? 신고할게요.") && act(() => call(`/reviews/${r.id}/report`, "POST"), "신고를 받았어요.")}>
                   이 후기 신고하기
@@ -92,7 +92,7 @@ export default function Reviews({ facilityId, initial }: { facilityId: string; i
         <details ref={box} className="mt-3">
           <summary className="btn-line list-none">후기 쓰기</summary>
           <form
-            className="mt-3 space-y-4 border border-line p-4"
+            className="mt-3 space-y-4 bg-panel p-5"
             onSubmit={async (e) => {
               e.preventDefault();
               const form = new FormData(e.currentTarget);
@@ -129,13 +129,13 @@ export default function Reviews({ facilityId, initial }: { facilityId: string; i
             <label className="block">
               <span className="mb-1 block font-bold">사진</span>
               <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" className="field" onChange={(e) => setPhoto(Boolean(e.target.files?.length))} />
-              <span className="mt-1 block text-[0.9rem] text-mute">5MB까지 올릴 수 있어요. 사진에 담긴 촬영 위치는 지우고 저장해요.</span>
+              <span className="mt-1 block text-[0.95rem] text-mute">5MB까지 올릴 수 있어요. 사진에 담긴 촬영 위치는 지우고 저장해요.</span>
             </label>
             {photo ? (
               <label className="block">
                 <span className="mb-1 block font-bold">사진 설명 (필수)</span>
                 <input name="photo_alt" required maxLength={100} placeholder="입구에 있는 경사로" className="field" />
-                <span className="mt-1 block text-[0.9rem] text-mute">화면을 볼 수 없는 분에게 읽어드려요.</span>
+                <span className="mt-1 block text-[0.95rem] text-mute">화면을 볼 수 없는 분에게 읽어드려요.</span>
               </label>
             ) : null}
             <button className="btn" disabled={busy}>

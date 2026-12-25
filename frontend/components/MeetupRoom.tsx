@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import PageHead from "./PageHead";
 import { call, messageOf } from "@/lib/client";
 import { dateText, josa } from "@/lib/format";
 import type { Meetup, MeetupComment } from "@/lib/types";
@@ -35,7 +36,13 @@ export default function MeetupRoom({ first, firstComments }: { first: Meetup; fi
   }
 
   return (
-    <div className="page max-w-3xl pt-5">
+    <>
+    <PageHead floor={m.sport} title={m.title}>
+      <p>
+        {m.sport}, {josa(m.nickname, "이", "가")} {dateText(m.created_at)}에 만들었어요
+      </p>
+    </PageHead>
+    <div className="page max-w-4xl pt-5">
       <Link href={`/meetups?region=${encodeURIComponent(m.region)}`} className="btn-text">
         {m.region} 모임 목록
       </Link>
@@ -70,16 +77,12 @@ export default function MeetupRoom({ first, firstComments }: { first: Meetup; fi
         </form>
       ) : (
         <>
-          <h1 className="mt-1 text-[1.7rem] font-extrabold leading-tight">{m.title}</h1>
-          <p className="mt-1 text-mute">
-            {m.sport}, {josa(m.nickname, "이", "가")} {dateText(m.created_at)}에 만들었어요
-          </p>
           {m.message ? <p className="mt-4 whitespace-pre-line text-[1.05rem]">{m.message}</p> : null}
         </>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 border-y-2 border-ink py-4">
-        <p className="mr-auto text-[1.15rem] font-extrabold tabular-nums">
+      <div className="mt-5 flex flex-wrap items-center gap-3 bg-panel px-5 py-5">
+        <p className="sign mr-auto text-[1.6rem]">
           {m.capacity ? `${m.capacity}명 중 ${m.members}명 모였어요` : `${m.members}명 모였어요`}
         </p>
         {m.mine ? (
@@ -124,14 +127,14 @@ export default function MeetupRoom({ first, firstComments }: { first: Meetup; fi
       ) : null}
 
       <section aria-labelledby="comments" className="mt-6">
-        <h2 id="comments" className="text-[1.2rem] font-extrabold">
+        <h2 id="comments" className="sign text-[1.6rem]">
           댓글 {comments.length ? `${comments.length}개` : ""}
         </h2>
         {comments.length ? (
-          <ul className="mt-2 divide-y divide-hair border-y border-line">
+          <ul className="mt-2 space-y-[3px]">
             {comments.map((c) => (
-              <li key={c.id} className="py-2.5">
-                <p className="text-[0.9rem] text-mute">
+              <li key={c.id} className="bg-panel px-4 py-3">
+                <p className="text-[0.95rem] text-mute">
                   <b className="text-ink">{c.nickname}</b> {dateText(c.created_at)}
                 </p>
                 <p>{c.message}</p>
@@ -169,11 +172,11 @@ export default function MeetupRoom({ first, firstComments }: { first: Meetup; fi
           }}
         >
           <label className="block">
-            <span className="mb-1 block text-[0.9rem] font-bold">별명</span>
+            <span className="mb-1 block text-[0.95rem] font-bold">별명</span>
             <input name="nickname" required maxLength={20} className="field" autoComplete="nickname" />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[0.9rem] font-bold">댓글</span>
+            <span className="mb-1 block text-[0.95rem] font-bold">댓글</span>
             <input name="message" required maxLength={300} className="field" />
           </label>
           <button className="btn-line" disabled={busy}>
@@ -182,5 +185,6 @@ export default function MeetupRoom({ first, firstComments }: { first: Meetup; fi
         </form>
       </section>
     </div>
+    </>
   );
 }

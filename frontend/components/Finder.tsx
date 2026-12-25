@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import ConditionForm from "./ConditionForm";
+import { CourtArt } from "./Floor";
 import MatchList from "./MatchList";
 import { rememberRegion } from "./RegionForm";
+import PageHead from "./PageHead";
 import SentenceForm from "./SentenceForm";
 import { call, messageOf } from "@/lib/client";
 import { differs, EMPTY, FIELD_LABEL, overlay, relaxText, valueText, without, type Conditions, type Interpretation } from "@/lib/conditions";
@@ -96,9 +98,10 @@ export default function Finder({ regions }: { regions: Region[] }) {
   const pages = data ? Math.ceil(data.total / data.size) : 0;
 
   return (
-    <div className="page pt-5">
-      <h1 className="text-[1.6rem] font-extrabold">강좌 찾기</h1>
-      <div className="mt-3 border-b border-line pb-5">
+    <>
+      <PageHead floor="종합체육시설" title="강좌 찾기" />
+      <div className="page pt-7">
+      <div>
         <SentenceForm busy={busy} onSend={interpret} />
         {error ? (
           <p role="alert" className="mt-2 font-semibold text-bad">
@@ -108,15 +111,15 @@ export default function Finder({ regions }: { regions: Region[] }) {
       </div>
 
       {read ? (
-        <section aria-label="문장을 읽은 결과" aria-live="polite" className="border-b border-line py-4">
+        <section aria-label="문장을 읽은 결과" aria-live="polite" className="mt-6 bg-panel px-5 py-5">
           <p className="text-mute">“{read.text}”</p>
           {read.result.evidence?.length ? (
             <>
-              <h2 className="mt-1 font-extrabold">이렇게 읽었어요. 틀린 곳은 아래 조건에서 고쳐 주세요.</h2>
+              <h2 className="sign mt-1 text-[1.35rem]">이렇게 읽었어요. 틀린 곳은 아래 조건에서 고쳐 주세요.</h2>
               <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
                 {[...new Set(read.result.evidence.map((e) => e.field))].map((field) => (
                   <div key={field} className="flex items-baseline gap-2">
-                    <dt className="text-[0.9rem] text-mute">
+                    <dt className="text-[0.95rem] text-mute">
                       ‘{read.result.evidence!.filter((e) => e.field === field).map((e) => e.phrase).join(", ")}’
                     </dt>
                     <dd className="font-bold">{valueText(field, read.result.conditions as Conditions) ?? "지역을 골라 주세요"}</dd>
@@ -125,11 +128,11 @@ export default function Finder({ regions }: { regions: Region[] }) {
               </dl>
             </>
           ) : (
-            <h2 className="mt-1 font-extrabold">조건으로 읽을 말을 찾지 못했어요. 아래에서 직접 골라 주세요.</h2>
+            <h2 className="sign mt-1 text-[1.35rem]">조건으로 읽을 말을 찾지 못했어요. 아래에서 직접 골라 주세요.</h2>
           )}
           {read.waiting ? <p className="mt-2 text-mute">AI가 문장을 한 번 더 읽고 있어요. 기다리지 않고 바로 쓰셔도 돼요.</p> : null}
           {read.ai && aiDiff.length ? (
-            <div className="mt-3 border-l-4 border-point pl-3">
+            <div className="mt-4 border-2 border-ink bg-paper p-4">
               <p className="font-bold">AI는 다르게 읽었어요</p>
               <p>
                 {aiDiff.map((f) => `${FIELD_LABEL[f]}: ${valueText(f, read.ai!.conditions as Conditions) ?? "없음"}`).join(" / ")}
@@ -158,18 +161,18 @@ export default function Finder({ regions }: { regions: Region[] }) {
             </div>
           ) : null}
           {notices.map((n) => (
-            <p key={n.text} className={`mt-3 ${n.kind === "care" ? "border-2 border-ink p-3 font-semibold" : "text-mute"}`}>
+            <p key={n.text} className={`mt-3 ${n.kind === "care" ? "notice bg-paper" : "text-mute"}`}>
               {n.text}
             </p>
           ))}
         </section>
       ) : null}
 
-      <div className="grid gap-x-10 gap-y-6 pt-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
+      <div className="grid gap-x-12 gap-y-6 pt-8 lg:grid-cols-[21rem_minmax(0,1fr)]">
         <section aria-label="조건" className="no-print">
           <details className="group lg:hidden">
             <summary className="btn-line w-full list-none">조건 고치기{set.length ? ` (${set.length}개 고름)` : ""}</summary>
-            <div className="border border-t-0 border-line p-3">
+            <div className="border-2 border-t-0 border-ink p-4">
               <ConditionForm value={conditions} regions={regions} onChange={change} />
             </div>
           </details>
@@ -180,7 +183,7 @@ export default function Finder({ regions }: { regions: Region[] }) {
 
         <section aria-labelledby="result-title" className="min-w-0">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h2 id="result-title" ref={results} tabIndex={-1} className="text-[1.35rem] font-extrabold outline-none">
+            <h2 id="result-title" ref={results} tabIndex={-1} className="sign text-[2rem] outline-none">
               {!conditions.region ? "먼저 지역을 골라 주세요" : data ? `조건에 맞는 곳 ${data.total}곳` : loading ? "찾고 있어요" : "찾지 못했어요"}
             </h2>
             {set.length ? (
@@ -189,15 +192,18 @@ export default function Finder({ regions }: { regions: Region[] }) {
               </button>
             ) : null}
           </div>
+          {busy ? (
+            <CourtArt sport="테니스" draw className="h-16 w-full text-track" />
+          ) : null}
           <p role="status" className="sr-only">
             {loading ? "찾고 있어요" : data ? `${data.total}곳을 찾았어요` : ""}
           </p>
           {set.length ? (
             <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="지금 조건">
               {set.map((f) => (
-                <li key={f} className="flex items-center border border-line bg-panel pl-2.5">
+                <li key={f} className="flex items-center bg-solid pl-3 font-semibold text-on-solid">
                   <span>{valueText(f, conditions)}</span>
-                  <button className="flex size-9 items-center justify-center text-[1.2rem] hover:bg-solid hover:text-on-solid" onClick={() => change(without(f, conditions))} aria-label={`${FIELD_LABEL[f]} 조건 빼기`}>
+                  <button className="flex size-9 items-center justify-center text-[1.2rem] hover:bg-track hover:text-on-track" onClick={() => change(without(f, conditions))} aria-label={`${FIELD_LABEL[f]} 조건 빼기`}>
                     ×
                   </button>
                 </li>
@@ -205,7 +211,7 @@ export default function Finder({ regions }: { regions: Region[] }) {
             </ul>
           ) : null}
           {conditions.pain.length && !notices.some((n) => n.kind === "care") ? (
-            <p className="mt-3 border-2 border-ink p-3">
+            <p className="notice mt-3">
               <b>{josa(conditions.pain.join(", "), "이", "가")} 불편하시면</b> 등록하기 전에 의사나 물리치료사와 먼저 상의해 주세요. 뛰거나 급히 방향을 바꾸는
               종목은 뒤로 뒀어요.
             </p>
@@ -240,7 +246,7 @@ export default function Finder({ regions }: { regions: Region[] }) {
           {data ? (
             <div className={loading ? "opacity-60" : ""} aria-busy={loading}>
               {Object.keys(data.relax).length ? (
-                <div className="mt-4 border-y-2 border-ink py-4">
+                <div className="mt-5 bg-panel px-5 py-5">
                   <p className="font-bold">{data.total ? "조건에 맞는 곳이 적어요." : "모든 조건에 맞는 곳은 없어요."} 조건 하나를 바꾸면 더 나와요.</p>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {Object.entries(data.relax).map(([f, n]) => (
@@ -251,7 +257,7 @@ export default function Finder({ regions }: { regions: Region[] }) {
                   </div>
                 </div>
               ) : !data.total ? (
-                <p className="mt-4 border-y-2 border-ink py-4 font-bold">이 지역에는 맞는 곳이 없어요. 조건을 두 개 이상 빼 보세요.</p>
+                <p className="mt-5 bg-panel px-5 py-5 font-bold">이 지역에는 맞는 곳이 없어요. 조건을 두 개 이상 빼 보세요.</p>
               ) : null}
               <MatchList items={data.items} />
               {pages > 1 ? (
@@ -267,13 +273,14 @@ export default function Finder({ regions }: { regions: Region[] }) {
                   </button>
                 </nav>
               ) : null}
-              <p className="mt-6 text-[0.9rem] text-mute">
+              <p className="mt-6 text-[0.95rem] text-mute">
                 {dateText(data.collected_on)}에 받은 공공데이터예요. 요일, 시간, 금액이 바뀌었을 수 있어요.
               </p>
             </div>
           ) : null}
         </section>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Clip from "./Clip";
+import PageHead from "./PageHead";
 import { call, messageOf } from "@/lib/client";
 import { dateText } from "@/lib/format";
 import { saveConditions, useConditions } from "@/lib/store";
@@ -42,16 +43,18 @@ export default function FitnessCheck() {
 
   const d = got.data;
   return (
-    <div className="page pt-5">
-      <h1 className="text-[1.6rem] font-extrabold">내 체력은 몇 등급일까</h1>
-      <p className="mt-1">국민체력100 인증기준표로 바로 비교해 드려요. 아는 항목만 재서 적으면 돼요.</p>
-      <div className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-3 border-y-2 border-ink py-4">
+    <>
+    <PageHead floor="헬스" title="내 체력은 몇 등급일까">
+      <p>국민체력100 인증기준표로 바로 비교해 드려요. 아는 항목만 재서 적으면 돼요.</p>
+    </PageHead>
+    <div className="page pt-7">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <label className="block w-28">
-          <span className="mb-1 block font-extrabold">만 나이</span>
+          <span className="sign mb-2 block text-[1.3rem]">만 나이</span>
           <input className="field tabular-nums" type="number" inputMode="numeric" min={11} max={110} value={typed ?? (ready ? String(age) : "")} onChange={(e) => setTyped(e.target.value)} />
         </label>
         <fieldset>
-          <legend className="mb-1 font-extrabold">성별</legend>
+          <legend className="sign mb-2 text-[1.3rem]">성별</legend>
           <div className="flex gap-2">
             {(["여성", "남성"] as const).map((s) => (
               <label key={s} className="pick">
@@ -70,23 +73,24 @@ export default function FitnessCheck() {
       </div>
       {!valid && ready ? <p role="alert" className="mt-3 font-semibold text-bad">기준표는 만 11세부터 있어요. 나이를 확인해 주세요.</p> : null}
       {got.error ? <p role="alert" className="mt-3 font-semibold text-bad">{got.error}</p> : null}
-      <p className="mt-4 border-2 border-ink p-3 font-semibold">
+      <p className="notice mt-5">
         어지럽거나 아프면 재지 마세요. 심장이나 혈압 문제로 치료를 받고 있으면 의사와 먼저 상의해 주세요.
       </p>
       {d ? (
         <>
-          <ul className="mt-4 border-t border-ink">
+          <ul className="mt-6 space-y-[3px]">
             {d.items.map((item) => (
               <Item key={`${item.item}${d.age_min}${sex}`} item={item} age={age} sex={sex} region={c.region ?? ""} last={mine[item.item]} />
             ))}
           </ul>
-          <p className="mt-4 text-[0.9rem] text-mute">
+          <p className="mt-4 text-[0.95rem] text-mute">
             기준표는 {dateText(d.collected_on)}에 국민체력100 누리집에서 정리했어요. 정식 인증은 국민체력100 인증센터에서 받을 수 있어요. 순위는
             이곳에 기록을 남긴 사람끼리 비교한 값이고, 세 명이 넘어야 보여드려요.
           </p>
         </>
       ) : null}
     </div>
+    </>
   );
 }
 
@@ -99,20 +103,20 @@ function Item({ item, age, sex, region, last }: { item: Standards["items"][numbe
   const grades = Object.entries(item.grades).sort((a, b) => Number(b[0]) - Number(a[0]));
   const than = item.direction === "higher" ? "이상" : "이하";
   return (
-    <li className="grid gap-x-8 gap-y-3 border-b border-ink py-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <li className="grid gap-x-8 gap-y-4 bg-panel px-4 py-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div>
-        <h2 className="text-[1.1rem] font-extrabold">
-          {item.item} <span className="text-[0.9rem] font-normal text-mute">{item.unit ? `단위 ${item.unit}` : ""}</span>
+        <h2 className="sign text-[1.55rem]">
+          {item.item} <span className="font-sans text-[0.95rem] text-mute">{item.unit ? `단위 ${item.unit}` : ""}</span>
         </h2>
-        <ol className="mt-2 flex border border-line text-center tabular-nums">
+        <ol className="mt-3 flex gap-[3px] text-center">
           {grades.map(([g, v]) => {
             const here = result?.grade === Number(g);
             return (
-              <li key={g} className={`flex-1 border-l border-line py-1 first:border-l-0 ${here ? "bg-solid font-extrabold text-on-solid" : ""}`}>
-                <span className="block text-[0.9rem]">
-                  {g}등급{here ? " (나)" : ""}
+              <li key={g} className={`flex-1 border-t-[5px] py-2 ${here ? "border-track bg-track text-on-track" : "border-ink bg-paper"}`}>
+                <span className="block font-bold">
+                  {g}등급{here ? ", 나" : ""}
                 </span>
-                {v} {than}
+                <span className="num text-[1.9rem]">{v}</span> {than}
               </li>
             );
           })}
@@ -137,11 +141,11 @@ function Item({ item, age, sex, region, last }: { item: Standards["items"][numbe
           }}
         >
           <label className="block flex-1">
-            <span className="mb-1 block text-[0.9rem]">
+            <span className="mb-1 block text-[0.95rem]">
               내 기록{last !== undefined ? ` (지난번 ${last})` : ""}
               <span className="sr-only">, {item.item}</span>
             </span>
-            <input name="value" type="number" step="any" required className="field tabular-nums" />
+            <input name="value" type="number" step="any" required className="field num text-[1.5rem]" />
           </label>
           <button className="btn" disabled={busy} aria-label={`${item.item} 등급 보기`}>
             등급 보기
@@ -150,7 +154,7 @@ function Item({ item, age, sex, region, last }: { item: Standards["items"][numbe
         <div aria-live="polite">
           {error ? <p className="mt-2 font-semibold text-bad">{error}</p> : null}
           {result ? (
-            <div className="mt-2 border-l-4 border-point pl-3">
+            <div className="mt-3 border-t-[5px] border-track bg-paper px-4 py-3">
               <p className="font-extrabold">
                 {value} {item.unit}: {result.grade ? `${result.grade}등급 기준을 넘었어요` : "아직 등급 기준에 닿지 않았어요"}
               </p>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CourseLine from "@/components/CourseLine";
 import InquiryForm from "@/components/InquiryForm";
+import PageHead from "@/components/PageHead";
 import Reviews from "@/components/Reviews";
 import { dateText } from "@/lib/format";
 import { fromApi } from "@/lib/server";
@@ -25,15 +26,17 @@ export default async function FacilityPage({ params }: Props) {
   const disability = f.courses.filter((c) => c.kind === "disability");
   const map = `https://map.naver.com/p/search/${encodeURIComponent(f.address)}`;
   return (
-    <div className="page grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <>
+    <PageHead floor={f.sport} title={f.name} photo={false}>
+      <p className="text-[1.05rem]">
+        {f.region} {f.sport} 시설
+      </p>
+    </PageHead>
+    <div className="page grid gap-x-12 gap-y-10 pt-8 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="min-w-0 space-y-9">
         <section>
-          <h1 className="text-[1.7rem] font-extrabold leading-tight sm:text-[2rem]">{f.name}</h1>
-          <p className="mt-1 text-mute">
-            {f.region} {f.sport} 시설
-          </p>
-          {!f.active ? <p className="mt-2 border-2 border-ink p-3 font-semibold">가장 최근 데이터에는 없는 시설이에요. 문을 닫았을 수 있어요.</p> : null}
-          <dl className="mt-4 grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-2 border-y-2 border-ink py-3">
+          {!f.active ? <p className="notice mb-4">가장 최근 데이터에는 없는 시설이에요. 문을 닫았을 수 있어요.</p> : null}
+          <dl className="grid grid-cols-[5rem_minmax(0,1fr)] gap-y-2.5">
             <dt className="font-bold">주소</dt>
             <dd>
               {f.address}
@@ -57,10 +60,10 @@ export default async function FacilityPage({ params }: Props) {
 
         {general.length ? (
           <section aria-labelledby="courses">
-            <h2 id="courses" className="text-[1.3rem] font-extrabold">
+            <h2 id="courses" className="sign text-[1.8rem]">
               강좌 {general.length}개
             </h2>
-            <ul className="mt-2 divide-y divide-hair border-y border-ink">
+            <ul className="mt-1">
               {general.map((c) => (
                 <CourseLine key={c.id} course={c} detail />
               ))}
@@ -69,30 +72,30 @@ export default async function FacilityPage({ params }: Props) {
         ) : null}
         {disability.length ? (
           <section aria-labelledby="disability">
-            <h2 id="disability" className="text-[1.3rem] font-extrabold">
+            <h2 id="disability" className="sign text-[1.8rem]">
               장애인스포츠강좌이용권 강좌 {disability.length}개
             </h2>
-            <ul className="mt-2 divide-y divide-hair border-y border-ink">
+            <ul className="mt-1">
               {disability.map((c) => (
                 <CourseLine key={c.id} course={c} detail />
               ))}
             </ul>
           </section>
         ) : null}
-        {!f.courses.length ? <p className="border-y border-ink py-5">등록된 강좌 정보가 없어요. 무엇을 배울 수 있는지 시설에 물어보세요.</p> : null}
-        <p className="text-[0.9rem] text-mute">
+        {!f.courses.length ? <p className="bg-panel px-5 py-5">등록된 강좌 정보가 없어요. 무엇을 배울 수 있는지 시설에 물어보세요.</p> : null}
+        <p className="text-[0.95rem] text-mute">
           {dateText(f.collected_on)}에 받은 공공데이터예요. 금액은 데이터에 적힌 결제 금액이고 횟수나 기간은 강좌마다 달라요.
         </p>
         <Reviews facilityId={f.id} initial={reviews} />
       </div>
 
       <aside className="space-y-8">
-        <section className="rule">
-          <h2 className="text-[1.1rem] font-extrabold">시설에 직접 물어보기</h2>
+        <section className="bg-panel p-5">
+          <h2 className="sign text-[1.5rem]">시설에 직접 물어보기</h2>
           {f.phone ? (
             <>
-              <a href={`tel:${f.phone}`} className="btn mt-2 w-full text-[1.15rem] tabular-nums">
-                {f.phone} 전화 걸기
+              <a href={`tel:${f.phone}`} className="btn mt-3 w-full text-[1.2rem]">
+                <span className="num mr-2 text-[1.5rem]">{f.phone}</span> 전화 걸기
               </a>
               <p className="mt-2 text-[0.95rem] text-mute">자리가 있는지, 처음 온 사람도 되는지, 대상 나이를 물어보세요.</p>
             </>
@@ -108,5 +111,6 @@ export default async function FacilityPage({ params }: Props) {
         </p>
       </aside>
     </div>
+    </>
   );
 }

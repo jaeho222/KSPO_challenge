@@ -34,6 +34,14 @@ export function seoulNow(at = new Date()): { day: number; minute: number } {
   return { day: (kst.getUTCDay() + 6) % 7, minute: kst.getUTCHours() * 60 + kst.getUTCMinutes() };
 }
 
+/** 오늘부터 7일. day는 0=월 */
+export function nextWeek(at = new Date()): { day: number; date: number; month: number }[] {
+  return Array.from({ length: 7 }, (_, i) => {
+    const kst = new Date(at.getTime() + (9 + 24 * i) * 60 * 60 * 1000);
+    return { day: (kst.getUTCDay() + 6) % 7, date: kst.getUTCDate(), month: kst.getUTCMonth() + 1 };
+  });
+}
+
 /** "이/가", "을/를"처럼 받침에 따라 바뀌는 조사 */
 export function josa(word: string, withFinal: string, without: string): string {
   const code = word.charCodeAt(word.length - 1) - 0xac00;

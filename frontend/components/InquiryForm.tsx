@@ -12,8 +12,8 @@ export default function InquiryForm({ facilityId, facility, courses }: { facilit
   const [busy, setBusy] = useState(false);
   if (saved) {
     return (
-      <section className="rule" aria-live="polite">
-        <h2 className="text-[1.1rem] font-extrabold">문의를 저장했어요</h2>
+      <section className="bg-panel p-5" aria-live="polite">
+        <h2 className="sign text-[1.5rem]">문의를 저장했어요</h2>
         <p className="mt-2">
           <b>{facility}에는 전달되지 않았어요.</b> 자리를 잡으려면 시설에 직접 연락해 주세요. 남긴 번호는 {dateText(saved.expires_on)}에 지워요.
         </p>
@@ -24,8 +24,8 @@ export default function InquiryForm({ facilityId, facility, courses }: { facilit
     );
   }
   return (
-    <section className="rule">
-      <h2 className="text-[1.1rem] font-extrabold">문의 남기기(시범 운영)</h2>
+    <section className="bg-panel p-5">
+      <h2 className="sign text-[1.5rem]">문의 남기기(시범 운영)</h2>
       <p className="mt-1 text-[0.95rem]">
         <b>예약이 아니고, 시설에 자동으로 전달되지 않아요.</b> 문의가 많은 시설부터 연결하려고 김코치 팀이 받아 두는 메모예요.
       </p>
@@ -70,7 +70,7 @@ export default function InquiryForm({ facilityId, facility, courses }: { facilit
             <span className="mb-1 block font-semibold">전화번호</span>
             <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required maxLength={20} placeholder="010-1234-5678" className="field" aria-describedby="phone-help" />
           </label>
-          <p id="phone-help" className="text-[0.9rem] text-mute">
+          <p id="phone-help" className="text-[0.95rem] text-mute">
             번호는 화면에 다시 보여주지 않고 30일 뒤 지워요. 지금 바로 지울 수도 있어요.
           </p>
           <label className="block">

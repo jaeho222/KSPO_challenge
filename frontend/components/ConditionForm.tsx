@@ -16,7 +16,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
   };
   const shown = allSports ? SPORTS : SPORTS.filter((s, i) => i < COMMON || value.sports.includes(s));
   return (
-    <form className="space-y-5" onSubmit={(e) => e.preventDefault()} aria-label="찾는 조건">
+    <form className="space-y-6" onSubmit={(e) => e.preventDefault()} aria-label="찾는 조건">
       <Group legend="어디서">
         <div className="w-full">
           <RegionPicker regions={regions} value={value.region} onChange={(region) => set({ region })} allowSido />
@@ -30,7 +30,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
       <Group legend="누가">
         <div className="grid w-full grid-cols-2 gap-2">
           <label className="block">
-            <span className="mb-1 block text-[0.9rem]">나이</span>
+            <span className="mb-1 block text-[0.95rem]">나이</span>
             <select className="field" value={value.age ?? ""} onChange={(e) => set({ age: (e.target.value || null) as Conditions["age"] })}>
               <option value="">상관없음</option>
               {AGES.map((a) => (
@@ -39,7 +39,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-[0.9rem]">성별</span>
+            <span className="mb-1 block text-[0.95rem]">성별</span>
             <select className="field" value={value.sex ?? ""} onChange={(e) => set({ sex: (e.target.value || null) as Conditions["sex"] })}>
               <option value="">상관없음</option>
               <option>여성</option>
@@ -71,7 +71,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
       <Group legend="단계와 금액">
         <div className="grid w-full grid-cols-2 gap-2">
           <label className="block">
-            <span className="mb-1 block text-[0.9rem]">단계</span>
+            <span className="mb-1 block text-[0.95rem]">단계</span>
             <select className="field" value={value.level ?? ""} onChange={(e) => set({ level: (e.target.value || null) as Conditions["level"] })}>
               <option value="">상관없음</option>
               {LEVELS.map((l) => (
@@ -80,7 +80,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-[0.9rem]">금액</span>
+            <span className="mb-1 block text-[0.95rem]">금액</span>
             <select className="field" value={value.max_price ?? ""} onChange={(e) => set({ max_price: Number(e.target.value) || null })}>
               <option value="">상관없음</option>
               {[...new Set([50000, 80000, 100000, 150000, 200000, ...(value.max_price ? [value.max_price] : [])])]
@@ -98,7 +98,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
         <Checks options={[[true, "장애인스포츠강좌이용권 시설에서 찾기"]]} on={() => value.accessible} flip={() => set({ accessible: !value.accessible, disability_types: [] })} />
         {value.accessible ? (
           <>
-            <p className="w-full text-[0.9rem] text-mute">받을 수 있는 장애 유형을 고르면 더 맞는 강좌를 찾아요.</p>
+            <p className="w-full text-[0.95rem] text-mute">받을 수 있는 장애 유형을 고르면 더 맞는 강좌를 찾아요.</p>
             <Checks options={DISABILITIES.map((d) => [d, d])} on={(d) => value.disability_types.includes(d)} flip={(d) => toggle("disability_types", d)} />
           </>
         ) : null}
@@ -110,7 +110,7 @@ export default function ConditionForm({ value, regions, onChange }: { value: Con
 function Group({ legend, children }: { legend: string; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="mb-1.5 font-extrabold">{legend}</legend>
+      <legend className="sign mb-2 text-[1.3rem]">{legend}</legend>
       <div className="flex flex-wrap gap-1.5">{children}</div>
     </fieldset>
   );

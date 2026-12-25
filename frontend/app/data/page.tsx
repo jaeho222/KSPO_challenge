@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHead from "@/components/PageHead";
 import { dateText } from "@/lib/format";
 import { fromApi } from "@/lib/server";
 import type { DataStatus } from "@/lib/types";
@@ -9,20 +10,20 @@ export default async function DataPage() {
   const d = (await fromApi<DataStatus>("/data"))!;
   const n = (v: number) => v.toLocaleString("ko-KR", { maximumFractionDigits: 4 });
   return (
-    <div className="page space-y-9 pt-5">
-      <div>
-        <h1 className="text-[1.6rem] font-extrabold">데이터 출처와 기준일</h1>
-        <p className="mt-1 text-mute">
+    <>
+    <PageHead floor="기타종목" title="데이터 출처와 기준일">
+        <p>
           서비스에 넣은 날은 {dateText(d.loaded_at)}이에요. 받은 날 뒤에 바뀐 시설과 강좌는 반영되지 않았어요.
         </p>
-      </div>
+    </PageHead>
+    <div className="page space-y-12 pt-8">
       <section aria-labelledby="sources">
-        <h2 id="sources" className="mb-2 text-[1.2rem] font-extrabold">
+        <h2 id="sources" className="sign mb-3 text-[1.7rem]">
           쓰고 있는 공공데이터
         </h2>
-        <ul className="border-t-2 border-ink">
+        <ul className="space-y-[3px]">
           {d.sources.map((s) => (
-            <li key={s.key} className="grid gap-x-6 border-b border-line py-2.5 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]">
+            <li key={s.key} className="grid gap-x-6 bg-panel px-4 py-3 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto]">
               <p className="font-bold">{s.title}</p>
               <p className="text-[0.95rem] text-mute">{s.provider}</p>
               <p className="text-[0.95rem] tabular-nums md:text-right">
@@ -40,13 +41,13 @@ export default async function DataPage() {
         </p>
       </section>
       <section aria-labelledby="checks">
-        <h2 id="checks" className="mb-2 text-[1.2rem] font-extrabold">
+        <h2 id="checks" className="sign mb-3 text-[1.7rem]">
           넣기 전에 한 검사 {d.checks.length}가지
         </h2>
         <p className="mb-2">막는 검사가 하나라도 실패하면 새 데이터를 넣지 않고 전 데이터를 그대로 써요.</p>
-        <ul className="grid gap-x-10 border-t-2 border-ink lg:grid-cols-2">
+        <ul className="grid gap-[3px] lg:grid-cols-2">
           {d.checks.map((c) => (
-            <li key={c.name} className="flex justify-between gap-4 border-b border-hair py-2 text-[0.95rem]">
+            <li key={c.name} className="flex justify-between gap-4 bg-panel px-4 py-2.5 text-[0.95rem]">
               <span>{c.name}</span>
               <span className="shrink-0 text-right tabular-nums">
                 <b>{c.ok ? "통과" : "주의"}</b> {n(c.value)} (기준 {n(c.limit)} {c.op === ">=" ? "이상" : "이하"})
@@ -56,7 +57,7 @@ export default async function DataPage() {
         </ul>
       </section>
       <section aria-labelledby="ai">
-        <h2 id="ai" className="mb-2 text-[1.2rem] font-extrabold">
+        <h2 id="ai" className="sign mb-3 text-[1.7rem]">
           AI를 쓰는 곳
         </h2>
         {d.llm.enabled ? (
@@ -69,5 +70,6 @@ export default async function DataPage() {
         )}
       </section>
     </div>
+    </>
   );
 }

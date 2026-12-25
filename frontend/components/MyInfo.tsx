@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import PageHead from "./PageHead";
 import { call, messageOf } from "@/lib/client";
 import { FIELD_LABEL, valueText } from "@/lib/conditions";
 import { dateText } from "@/lib/format";
@@ -14,14 +15,14 @@ export default function MyInfo({ inquiries: first, records }: { inquiries: Inqui
   const [error, setError] = useState("");
   const set = Object.keys(FIELD_LABEL).filter((f) => valueText(f, c));
   return (
-    <div className="page max-w-3xl space-y-9 pt-5">
-      <div>
-        <h1 className="text-[1.6rem] font-extrabold">내 정보</h1>
-        <p className="mt-1 text-mute">로그인이 없어서 이 브라우저에서만 보여요. 브라우저 기록을 지우면 내 글을 고치거나 지울 수 없어요.</p>
-      </div>
+    <>
+    <PageHead floor="기타종목" title="내 정보">
+      <p>로그인이 없어서 이 브라우저에서만 보여요. 브라우저 기록을 지우면 내 글을 고치거나 지울 수 없어요.</p>
+    </PageHead>
+    <div className="page grid gap-[3px] pt-8 lg:grid-cols-2 lg:[&>:last-child]:col-span-2">
 
-      <section className="rule">
-        <h2 className="text-[1.2rem] font-extrabold">찾는 조건</h2>
+      <section className="h-full bg-panel p-5 sm:p-6">
+        <h2 className="sign text-[1.6rem]">찾는 조건</h2>
         {set.length ? (
           <>
             <dl className="mt-2 grid grid-cols-[7.5rem_minmax(0,1fr)] gap-y-1.5">
@@ -52,8 +53,8 @@ export default function MyInfo({ inquiries: first, records }: { inquiries: Inqui
         )}
       </section>
 
-      <section className="rule">
-        <h2 className="text-[1.2rem] font-extrabold">남긴 문의</h2>
+      <section className="h-full bg-panel p-5 sm:p-6">
+        <h2 className="sign text-[1.6rem]">남긴 문의</h2>
         {error ? <p role="alert" className="mt-2 font-semibold text-bad">{error}</p> : null}
         {inquiries.length ? (
           <ul className="mt-2 divide-y divide-hair">
@@ -64,7 +65,7 @@ export default function MyInfo({ inquiries: first, records }: { inquiries: Inqui
                     {q.facility}
                   </Link>
                   <p>{[q.course_name, q.message].filter(Boolean).join(", ") || "내용 없음"}</p>
-                  <p className="text-[0.9rem] text-mute">시설에는 전달되지 않았어요. {dateText(q.expires_on)}에 번호와 함께 지워요.</p>
+                  <p className="text-[0.95rem] text-mute">시설에는 전달되지 않았어요. {dateText(q.expires_on)}에 번호와 함께 지워요.</p>
                 </div>
                 <button
                   className="btn-line self-start"
@@ -88,14 +89,14 @@ export default function MyInfo({ inquiries: first, records }: { inquiries: Inqui
         )}
       </section>
 
-      <section className="rule">
-        <h2 className="text-[1.2rem] font-extrabold">체력 기록</h2>
+      <section className="h-full bg-panel p-5 sm:p-6">
+        <h2 className="sign text-[1.6rem]">체력 기록</h2>
         {Object.keys(records).length ? (
           <dl className="mt-2 grid grid-cols-[minmax(0,1fr)_auto] gap-y-1.5 tabular-nums">
             {Object.entries(records).map(([item, value]) => (
               <div key={item} className="contents">
                 <dt>{item}</dt>
-                <dd className="text-right font-bold">{value}</dd>
+                <dd className="num text-right text-[1.4rem]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -109,5 +110,6 @@ export default function MyInfo({ inquiries: first, records }: { inquiries: Inqui
         )}
       </section>
     </div>
+    </>
   );
 }
