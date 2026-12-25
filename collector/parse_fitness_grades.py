@@ -8,7 +8,7 @@
 3. 실행:
    pip install beautifulsoup4
    python parse_fitness_grades.py
-4. collector/fitness_grade_standards.json 생성됨
+4. data/raw/fitness_grade_standards.json 생성됨
 
 페이지 구조 메모:
 - 연령대(h5)마다 [항목명 표 / 남자 표 / 여자 표] 3개가 한 세트이고,
@@ -25,7 +25,7 @@ import re
 INPUT_HTML = "kspo_grade.html"  # 저장한 HTML 파일 이름
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.join(SCRIPT_DIR, "collector")
+OUTPUT_DIR = os.path.join(SCRIPT_DIR, "..", "data", "raw")
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "fitness_grade_standards.json")
 
 # 표로 제공되지 않고 규칙으로 정해지는 등급 (참고용으로 JSON에 같이 넣음)

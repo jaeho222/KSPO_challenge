@@ -1,0 +1,3406 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "김코치 API",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/facilities/{fid}/reviews": {
+      "get": {
+        "summary": "List Reviews",
+        "operationId": "list_reviews_api_facilities__fid__reviews_get",
+        "parameters": [
+          {
+            "name": "fid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Fid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add Review",
+        "operationId": "add_review_api_facilities__fid__reviews_post",
+        "parameters": [
+          {
+            "name": "fid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Fid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_add_review_api_facilities__fid__reviews_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": "Response Add Review Api Facilities  Fid  Reviews Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{rid}/photo": {
+      "get": {
+        "summary": "Review Photo",
+        "operationId": "review_photo_api_reviews__rid__photo_get",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{rid}": {
+      "delete": {
+        "summary": "Delete Review",
+        "operationId": "delete_review_api_reviews__rid__delete",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reviews/{rid}/report": {
+      "post": {
+        "summary": "Report Review",
+        "operationId": "report_review_api_reviews__rid__report_post",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Rid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inquiries": {
+      "get": {
+        "summary": "My Inquiries",
+        "operationId": "my_inquiries_api_inquiries_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InquiryOut"
+                  },
+                  "type": "array",
+                  "title": "Response My Inquiries Api Inquiries Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add Inquiry",
+        "operationId": "add_inquiry_api_inquiries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InquiryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InquiryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inquiries/{iid}": {
+      "delete": {
+        "summary": "Delete Inquiry",
+        "operationId": "delete_inquiry_api_inquiries__iid__delete",
+        "parameters": [
+          {
+            "name": "iid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Iid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetups": {
+      "get": {
+        "summary": "List Meetups",
+        "operationId": "list_meetups_api_meetups_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 20
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MeetupOut"
+                  },
+                  "title": "Response List Meetups Api Meetups Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add Meetup",
+        "operationId": "add_meetup_api_meetups_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeetupIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetupOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetups/{mid}": {
+      "get": {
+        "summary": "Get Meetup",
+        "operationId": "get_meetup_api_meetups__mid__get",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetupOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit Meetup",
+        "operationId": "edit_meetup_api_meetups__mid__patch",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeetupEdit"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetupOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Meetup",
+        "operationId": "delete_meetup_api_meetups__mid__delete",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetups/{mid}/join": {
+      "post": {
+        "summary": "Join Meetup",
+        "description": "모임 행을 잠근 채로 세고 넣는다. 마지막 한 자리에 동시에 신청해도 한 사람만 들어간다.",
+        "operationId": "join_meetup_api_meetups__mid__join_post",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetupOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Leave Meetup",
+        "operationId": "leave_meetup_api_meetups__mid__join_delete",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeetupOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetups/{mid}/comments": {
+      "get": {
+        "summary": "List Comments",
+        "operationId": "list_comments_api_meetups__mid__comments_get",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommentOut"
+                  },
+                  "title": "Response List Comments Api Meetups  Mid  Comments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add Comment",
+        "operationId": "add_comment_api_meetups__mid__comments_post",
+        "parameters": [
+          {
+            "name": "mid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Mid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/comments/{cid}": {
+      "delete": {
+        "summary": "Delete Comment",
+        "operationId": "delete_comment_api_comments__cid__delete",
+        "parameters": [
+          {
+            "name": "cid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Cid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/regions": {
+      "get": {
+        "summary": "List Regions",
+        "operationId": "list_regions_api_regions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegionOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Regions Api Regions Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/regions/standing": {
+      "get": {
+        "summary": "Region Standing",
+        "operationId": "region_standing_api_regions_standing_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegionStanding"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/board": {
+      "get": {
+        "summary": "Board",
+        "description": "그 요일에 여는 수업을 시작 시각 순서로. 운영 시간만 적힌 강좌는 시간표에 넣지 않는다.",
+        "operationId": "board_api_board_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 6,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          },
+          {
+            "name": "sport",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sport"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Board"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/interpret": {
+      "post": {
+        "summary": "Interpret Text",
+        "description": "규칙 해석은 바로 답한다. AI 해석은 응답 뒤에 돌고 화면이 follow_up으로 받아 간다.",
+        "operationId": "interpret_text_api_interpret_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterpretIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterpretOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/interpret/{ref}": {
+      "get": {
+        "summary": "Interpret Follow Up",
+        "operationId": "interpret_follow_up_api_interpret__ref__get",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ref"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowUp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/recommend": {
+      "post": {
+        "summary": "Recommend Courses",
+        "description": "몸 상태가 담긴 조건이라 주소(URL)가 아니라 본문으로만 받는다.",
+        "operationId": "recommend_courses_api_recommend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "Search",
+        "description": "시설 이름, 종목, 지역을 섞어 찾는다. \"강동구 태권도\"처럼 지역과 종목을 먼저 떼고 남은 말로 이름과 주소를 찾는다.",
+        "operationId": "search_api_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "title": "Q"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/facilities/{fid}": {
+      "get": {
+        "summary": "Facility",
+        "operationId": "facility_api_facilities__fid__get",
+        "parameters": [
+          {
+            "name": "fid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Fid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FacilityDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercise": {
+      "post": {
+        "summary": "Exercise",
+        "operationId": "exercise_api_exercise_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExerciseIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExerciseOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fitness/standards": {
+      "get": {
+        "summary": "Standards",
+        "operationId": "standards_api_fitness_standards_get",
+        "parameters": [
+          {
+            "name": "age",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 110,
+              "minimum": 11,
+              "title": "Age"
+            }
+          },
+          {
+            "name": "sex",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "여성",
+                "남성"
+              ],
+              "type": "string",
+              "title": "Sex"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fitness/records": {
+      "get": {
+        "summary": "My Records",
+        "operationId": "my_records_api_fitness_records_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "type": "object",
+                  "title": "Response My Records Api Fitness Records Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Add Record",
+        "description": "등급은 서버의 기준표로 판정한다. 화면이 보낸 기준값은 받지 않는다.",
+        "operationId": "add_record_api_fitness_records_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/data": {
+      "get": {
+        "summary": "Data Status",
+        "operationId": "data_status_api_data_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Board": {
+        "properties": {
+          "region": {
+            "$ref": "#/components/schemas/RegionOut"
+          },
+          "day": {
+            "type": "integer",
+            "title": "Day"
+          },
+          "counts": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Counts"
+          },
+          "sports": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sports"
+          },
+          "classes": {
+            "items": {
+              "$ref": "#/components/schemas/BoardClass"
+            },
+            "type": "array",
+            "title": "Classes"
+          },
+          "collected_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collected On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "day",
+          "counts",
+          "sports",
+          "classes",
+          "collected_on"
+        ],
+        "title": "Board"
+      },
+      "BoardClass": {
+        "properties": {
+          "course_id": {
+            "type": "integer",
+            "title": "Course Id"
+          },
+          "facility_id": {
+            "type": "string",
+            "title": "Facility Id"
+          },
+          "facility": {
+            "type": "string",
+            "title": "Facility"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sport": {
+            "type": "string",
+            "title": "Sport"
+          },
+          "start_time": {
+            "type": "string",
+            "format": "time",
+            "title": "Start Time"
+          },
+          "end_time": {
+            "type": "string",
+            "format": "time",
+            "title": "End Time"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "audience": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Audience"
+          }
+        },
+        "type": "object",
+        "required": [
+          "course_id",
+          "facility_id",
+          "facility",
+          "address",
+          "name",
+          "sport",
+          "start_time",
+          "end_time",
+          "price",
+          "audience"
+        ],
+        "title": "BoardClass"
+      },
+      "Body_add_review_api_facilities__fid__reviews_post": {
+        "properties": {
+          "rating": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Rating"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Text",
+            "default": ""
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "default": []
+          },
+          "photo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo"
+          },
+          "photo_alt": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Photo Alt",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "rating"
+        ],
+        "title": "Body_add_review_api_facilities__fid__reviews_post"
+      },
+      "CheckOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "op": {
+            "type": "string",
+            "title": "Op"
+          },
+          "limit": {
+            "type": "number",
+            "title": "Limit"
+          },
+          "block": {
+            "type": "boolean",
+            "title": "Block"
+          },
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "value",
+          "op",
+          "limit",
+          "block",
+          "ok"
+        ],
+        "title": "CheckOut"
+      },
+      "CommentIn": {
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Nickname"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nickname",
+          "message"
+        ],
+        "title": "CommentIn"
+      },
+      "CommentOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "nickname": {
+            "type": "string",
+            "title": "Nickname"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nickname",
+          "message",
+          "mine",
+          "created_at"
+        ],
+        "title": "CommentOut"
+      },
+      "Conditions": {
+        "properties": {
+          "region": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "sports": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "태권도",
+                "헬스",
+                "필라테스",
+                "수영",
+                "복싱",
+                "댄스(줌바 등)",
+                "축구(풋살)",
+                "합기도",
+                "무용(발레 등)",
+                "줄넘기",
+                "유도",
+                "검도",
+                "주짓수",
+                "요가",
+                "농구",
+                "탁구",
+                "배드민턴",
+                "테니스",
+                "골프",
+                "클라이밍",
+                "롤러인라인",
+                "야구",
+                "볼링",
+                "에어로빅",
+                "승마",
+                "빙상(스케이트)",
+                "크로스핏",
+                "당구",
+                "펜싱",
+                "스쿼시",
+                "배구",
+                "종합체육시설",
+                "기타종목"
+              ]
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Sports"
+          },
+          "exclude_sports": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "태권도",
+                "헬스",
+                "필라테스",
+                "수영",
+                "복싱",
+                "댄스(줌바 등)",
+                "축구(풋살)",
+                "합기도",
+                "무용(발레 등)",
+                "줄넘기",
+                "유도",
+                "검도",
+                "주짓수",
+                "요가",
+                "농구",
+                "탁구",
+                "배드민턴",
+                "테니스",
+                "골프",
+                "클라이밍",
+                "롤러인라인",
+                "야구",
+                "볼링",
+                "에어로빅",
+                "승마",
+                "빙상(스케이트)",
+                "크로스핏",
+                "당구",
+                "펜싱",
+                "스쿼시",
+                "배구",
+                "종합체육시설",
+                "기타종목"
+              ]
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Exclude Sports"
+          },
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "title": "Days"
+          },
+          "times": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "오전",
+                "오후",
+                "저녁"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Times"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "어린이",
+                  "10대",
+                  "20대",
+                  "30대",
+                  "40대",
+                  "50대",
+                  "60대",
+                  "70대 이상"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "여성",
+                  "남성"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sex"
+          },
+          "goals": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "체중 관리 · 유산소",
+                "근력 키우기",
+                "유연성 · 뻐근함 완화",
+                "균형감각 · 순발력"
+              ]
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Goals"
+          },
+          "pain": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "무릎",
+                "허리",
+                "어깨"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Pain"
+          },
+          "accessible": {
+            "type": "boolean",
+            "title": "Accessible",
+            "default": false
+          },
+          "disability_types": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "지체",
+                "뇌병변",
+                "시각",
+                "청각/언어",
+                "지적/자폐"
+              ]
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Disability Types"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "입문",
+                  "중급",
+                  "상급"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "max_price": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "minimum": 1000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Price"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Conditions"
+      },
+      "CourseOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "general",
+              "disability"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sport": {
+            "type": "string",
+            "title": "Sport"
+          },
+          "days": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "time_ok": {
+            "type": "boolean",
+            "title": "Time Ok"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "audience": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Audience"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "disability_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Disability Types"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "name",
+          "sport",
+          "days",
+          "start_time",
+          "end_time",
+          "time_ok",
+          "price",
+          "description",
+          "audience",
+          "level",
+          "disability_types"
+        ],
+        "title": "CourseOut"
+      },
+      "DataOut": {
+        "properties": {
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "loaded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loaded At"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/CheckOut"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "llm": {
+            "$ref": "#/components/schemas/LlmUsage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sources",
+          "loaded_at",
+          "checks",
+          "llm"
+        ],
+        "title": "DataOut"
+      },
+      "Evidence": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "phrase": {
+            "type": "string",
+            "title": "Phrase"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "phrase"
+        ],
+        "title": "Evidence",
+        "description": "어떤 말을 보고 어떤 조건으로 읽었는지."
+      },
+      "ExerciseIn": {
+        "properties": {
+          "age": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Age"
+          },
+          "goals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Goals"
+          },
+          "pain": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Pain"
+          }
+        },
+        "type": "object",
+        "title": "ExerciseIn"
+      },
+      "ExerciseOut": {
+        "properties": {
+          "rehab": {
+            "items": {
+              "$ref": "#/components/schemas/VideoGroup"
+            },
+            "type": "array",
+            "title": "Rehab"
+          },
+          "routine": {
+            "items": {
+              "$ref": "#/components/schemas/VideoGroup"
+            },
+            "type": "array",
+            "title": "Routine"
+          },
+          "routine_topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routine Topic"
+          },
+          "weekly": {
+            "items": {
+              "$ref": "#/components/schemas/VideoGroup"
+            },
+            "type": "array",
+            "title": "Weekly"
+          },
+          "week": {
+            "type": "string",
+            "title": "Week"
+          },
+          "guide": {
+            "items": {
+              "$ref": "#/components/schemas/VideoGroup"
+            },
+            "type": "array",
+            "title": "Guide"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rehab",
+          "routine",
+          "routine_topic",
+          "weekly",
+          "week",
+          "guide"
+        ],
+        "title": "ExerciseOut"
+      },
+      "FacilityDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "sport": {
+            "type": "string",
+            "title": "Sport"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "address_detail": {
+            "type": "string",
+            "title": "Address Detail"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "voucher": {
+            "type": "boolean",
+            "title": "Voucher"
+          },
+          "disability": {
+            "type": "boolean",
+            "title": "Disability"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/CourseOut"
+            },
+            "type": "array",
+            "title": "Courses"
+          },
+          "collected_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collected On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "region",
+          "sport",
+          "address",
+          "address_detail",
+          "phone",
+          "voucher",
+          "disability",
+          "active",
+          "courses",
+          "collected_on"
+        ],
+        "title": "FacilityDetail"
+      },
+      "FacilityOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "sport": {
+            "type": "string",
+            "title": "Sport"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "address_detail": {
+            "type": "string",
+            "title": "Address Detail"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "voucher": {
+            "type": "boolean",
+            "title": "Voucher"
+          },
+          "disability": {
+            "type": "boolean",
+            "title": "Disability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "region",
+          "sport",
+          "address",
+          "address_detail",
+          "phone",
+          "voucher",
+          "disability"
+        ],
+        "title": "FacilityOut"
+      },
+      "FollowUp": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "done",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Interpretation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "result"
+        ],
+        "title": "FollowUp"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InquiryIn": {
+        "properties": {
+          "facility_id": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 1,
+            "title": "Facility Id"
+          },
+          "course_name": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Course Name",
+            "default": ""
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Phone"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Message",
+            "default": ""
+          },
+          "agreed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Agreed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility_id",
+          "phone",
+          "agreed"
+        ],
+        "title": "InquiryIn"
+      },
+      "InquiryOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "facility_id": {
+            "type": "string",
+            "title": "Facility Id"
+          },
+          "facility": {
+            "type": "string",
+            "title": "Facility"
+          },
+          "course_name": {
+            "type": "string",
+            "title": "Course Name"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "expires_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Expires On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "facility_id",
+          "facility",
+          "course_name",
+          "message",
+          "created_at",
+          "expires_on"
+        ],
+        "title": "InquiryOut",
+        "description": "전화번호는 남긴 사람에게도 다시 보여주지 않는다."
+      },
+      "InterpretIn": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "InterpretIn"
+      },
+      "InterpretOut": {
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/Interpretation"
+          },
+          "follow_up": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up"
+          }
+        },
+        "type": "object",
+        "required": [
+          "result",
+          "follow_up"
+        ],
+        "title": "InterpretOut"
+      },
+      "Interpretation": {
+        "properties": {
+          "conditions": {
+            "$ref": "#/components/schemas/Conditions"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence",
+            "default": []
+          },
+          "region_candidates": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Region Candidates",
+            "default": []
+          },
+          "notices": {
+            "items": {
+              "$ref": "#/components/schemas/Notice"
+            },
+            "type": "array",
+            "title": "Notices",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "conditions"
+        ],
+        "title": "Interpretation"
+      },
+      "LlmUsage": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "calls_7d": {
+            "type": "integer",
+            "title": "Calls 7D"
+          },
+          "failed_7d": {
+            "type": "integer",
+            "title": "Failed 7D"
+          },
+          "cost_today_usd": {
+            "type": "number",
+            "title": "Cost Today Usd"
+          },
+          "budget_usd": {
+            "type": "number",
+            "title": "Budget Usd"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled",
+          "calls_7d",
+          "failed_7d",
+          "cost_today_usd",
+          "budget_usd"
+        ],
+        "title": "LlmUsage"
+      },
+      "MatchOut": {
+        "properties": {
+          "facility": {
+            "$ref": "#/components/schemas/FacilityOut"
+          },
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/CourseOut"
+            },
+            "type": "array",
+            "title": "Courses"
+          },
+          "course_count": {
+            "type": "integer",
+            "title": "Course Count"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "cautions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cautions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facility",
+          "courses",
+          "course_count",
+          "reasons",
+          "cautions"
+        ],
+        "title": "MatchOut"
+      },
+      "MeetupEdit": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Message",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "MeetupEdit"
+      },
+      "MeetupIn": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Region"
+          },
+          "sport": {
+            "type": "string",
+            "enum": [
+              "태권도",
+              "헬스",
+              "필라테스",
+              "수영",
+              "복싱",
+              "댄스(줌바 등)",
+              "축구(풋살)",
+              "합기도",
+              "무용(발레 등)",
+              "줄넘기",
+              "유도",
+              "검도",
+              "주짓수",
+              "요가",
+              "농구",
+              "탁구",
+              "배드민턴",
+              "테니스",
+              "골프",
+              "클라이밍",
+              "롤러인라인",
+              "야구",
+              "볼링",
+              "에어로빅",
+              "승마",
+              "빙상(스케이트)",
+              "크로스핏",
+              "당구",
+              "펜싱",
+              "스쿼시",
+              "배구",
+              "종합체육시설",
+              "기타종목"
+            ],
+            "title": "Sport"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 60,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Message",
+            "default": ""
+          },
+          "nickname": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Nickname"
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 999.0,
+                "minimum": 2.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "sport",
+          "title",
+          "nickname"
+        ],
+        "title": "MeetupIn"
+      },
+      "MeetupOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "sport": {
+            "type": "string",
+            "title": "Sport"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "nickname": {
+            "type": "string",
+            "title": "Nickname"
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          },
+          "members": {
+            "type": "integer",
+            "title": "Members"
+          },
+          "comments": {
+            "type": "integer",
+            "title": "Comments"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
+          },
+          "joined": {
+            "type": "boolean",
+            "title": "Joined"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "region",
+          "sport",
+          "title",
+          "message",
+          "nickname",
+          "capacity",
+          "members",
+          "comments",
+          "mine",
+          "joined",
+          "created_at"
+        ],
+        "title": "MeetupOut"
+      },
+      "Notice": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "care",
+              "missing"
+            ],
+            "title": "Kind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "text"
+        ],
+        "title": "Notice"
+      },
+      "RecommendIn": {
+        "properties": {
+          "conditions": {
+            "$ref": "#/components/schemas/Conditions"
+          },
+          "class_only": {
+            "type": "boolean",
+            "title": "Class Only",
+            "default": false
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 500.0,
+            "minimum": 1.0,
+            "title": "Page",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "conditions"
+        ],
+        "title": "RecommendIn"
+      },
+      "RecommendOut": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MatchOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "relax": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Relax"
+          },
+          "collected_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collected On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "page",
+          "size",
+          "items",
+          "relax",
+          "collected_on"
+        ],
+        "title": "RecommendOut"
+      },
+      "RecordIn": {
+        "properties": {
+          "age": {
+            "type": "integer",
+            "maximum": 110.0,
+            "minimum": 11.0,
+            "title": "Age"
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "여성",
+              "남성"
+            ],
+            "title": "Sex"
+          },
+          "item": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Item"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 20,
+            "title": "Region",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "age",
+          "sex",
+          "item",
+          "value"
+        ],
+        "title": "RecordIn"
+      },
+      "RecordOut": {
+        "properties": {
+          "grade": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grade"
+          },
+          "next_grade": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Grade"
+          },
+          "next_value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Value"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "입문",
+              "중급",
+              "상급"
+            ],
+            "title": "Level"
+          },
+          "nation": {
+            "$ref": "#/components/schemas/Standing"
+          },
+          "region": {
+            "$ref": "#/components/schemas/Standing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "grade",
+          "next_grade",
+          "next_value",
+          "level",
+          "nation",
+          "region"
+        ],
+        "title": "RecordOut"
+      },
+      "RegionOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sido": {
+            "type": "string",
+            "title": "Sido"
+          },
+          "sigungu": {
+            "type": "string",
+            "title": "Sigungu"
+          },
+          "facility_count": {
+            "type": "integer",
+            "title": "Facility Count"
+          },
+          "sport_count": {
+            "type": "integer",
+            "title": "Sport Count"
+          },
+          "disability_count": {
+            "type": "integer",
+            "title": "Disability Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "sido",
+          "sigungu",
+          "facility_count",
+          "sport_count",
+          "disability_count"
+        ],
+        "title": "RegionOut"
+      },
+      "RegionStanding": {
+        "properties": {
+          "region": {
+            "$ref": "#/components/schemas/RegionOut"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "average_facilities": {
+            "type": "number",
+            "title": "Average Facilities"
+          },
+          "average_sports": {
+            "type": "number",
+            "title": "Average Sports"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "rank",
+          "total",
+          "average_facilities",
+          "average_sports"
+        ],
+        "title": "RegionStanding"
+      },
+      "ReviewOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "rating": {
+            "type": "integer",
+            "title": "Rating"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "photo_alt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Alt"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
+          },
+          "reported": {
+            "type": "boolean",
+            "title": "Reported"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "rating",
+          "text",
+          "tags",
+          "photo_alt",
+          "mine",
+          "reported",
+          "created_at"
+        ],
+        "title": "ReviewOut"
+      },
+      "ReviewsOut": {
+        "properties": {
+          "average": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/TagCount"
+            },
+            "type": "array",
+            "title": "Tags"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "average",
+          "count",
+          "tags",
+          "items"
+        ],
+        "title": "ReviewsOut"
+      },
+      "SearchHit": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "sport": {
+            "type": "string",
+            "title": "Sport"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "address_detail": {
+            "type": "string",
+            "title": "Address Detail"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "voucher": {
+            "type": "boolean",
+            "title": "Voucher"
+          },
+          "disability": {
+            "type": "boolean",
+            "title": "Disability"
+          },
+          "course_count": {
+            "type": "integer",
+            "title": "Course Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "region",
+          "sport",
+          "address",
+          "address_detail",
+          "phone",
+          "voucher",
+          "disability",
+          "course_count"
+        ],
+        "title": "SearchHit"
+      },
+      "SearchOut": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "size": {
+            "type": "integer",
+            "title": "Size"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "page",
+          "size",
+          "items"
+        ],
+        "title": "SearchOut"
+      },
+      "SourceOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "collected_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Collected On"
+          },
+          "raw_rows": {
+            "type": "integer",
+            "title": "Raw Rows"
+          },
+          "loaded_rows": {
+            "type": "integer",
+            "title": "Loaded Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "title",
+          "provider",
+          "collected_on",
+          "raw_rows",
+          "loaded_rows"
+        ],
+        "title": "SourceOut"
+      },
+      "StandardItem": {
+        "properties": {
+          "item": {
+            "type": "string",
+            "title": "Item"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "higher",
+              "lower"
+            ],
+            "title": "Direction"
+          },
+          "grades": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Grades"
+          },
+          "measure_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measure Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "unit",
+          "direction",
+          "grades",
+          "measure_url"
+        ],
+        "title": "StandardItem"
+      },
+      "StandardsOut": {
+        "properties": {
+          "stage": {
+            "type": "string",
+            "title": "Stage"
+          },
+          "age_min": {
+            "type": "integer",
+            "title": "Age Min"
+          },
+          "age_max": {
+            "type": "integer",
+            "title": "Age Max"
+          },
+          "sex": {
+            "type": "string",
+            "enum": [
+              "여성",
+              "남성"
+            ],
+            "title": "Sex"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StandardItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "collected_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Collected On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stage",
+          "age_min",
+          "age_max",
+          "sex",
+          "items",
+          "collected_on"
+        ],
+        "title": "StandardsOut"
+      },
+      "Standing": {
+        "properties": {
+          "top_percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Percent"
+          },
+          "people": {
+            "type": "integer",
+            "title": "People"
+          }
+        },
+        "type": "object",
+        "required": [
+          "top_percent",
+          "people"
+        ],
+        "title": "Standing"
+      },
+      "TagCount": {
+        "properties": {
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tag",
+          "count"
+        ],
+        "title": "TagCount"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VideoGroup": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "why": {
+            "type": "string",
+            "title": "Why"
+          },
+          "videos": {
+            "items": {
+              "$ref": "#/components/schemas/VideoOut"
+            },
+            "type": "array",
+            "title": "Videos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "why",
+          "videos"
+        ],
+        "title": "VideoGroup"
+      },
+      "VideoOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "step": {
+            "type": "string",
+            "title": "Step"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "part": {
+            "type": "string",
+            "title": "Part"
+          },
+          "audience": {
+            "type": "string",
+            "title": "Audience"
+          },
+          "place": {
+            "type": "string",
+            "title": "Place"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level"
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "topic",
+          "step",
+          "title",
+          "description",
+          "part",
+          "audience",
+          "place",
+          "level",
+          "tool",
+          "url"
+        ],
+        "title": "VideoOut"
+      }
+    }
+  }
+}

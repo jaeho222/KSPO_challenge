@@ -1,0 +1,24 @@
+import type { components } from "./schema";
+
+type S = components["schemas"];
+export type Conditions = Required<S["Conditions"]>;
+export type Interpretation = S["Interpretation"];
+export type Board = S["Board"];
+export type Course = S["CourseOut"];
+export type Facility = S["FacilityOut"];
+export type FacilityDetail = S["FacilityDetail"];
+export type Match = S["MatchOut"];
+export type RecommendOut = S["RecommendOut"];
+export type Region = S["RegionOut"];
+export type Standing = S["RegionStanding"];
+export type SearchOut = S["SearchOut"];
+export type Reviews = S["ReviewsOut"];
+export type Inquiry = S["InquiryOut"];
+export type Meetup = S["MeetupOut"];
+export type MeetupComment = S["CommentOut"];
+export type Exercise = S["ExerciseOut"];
+export type VideoGroup = S["VideoGroup"];
+export type Video = S["VideoOut"];
+export type Standards = S["StandardsOut"];
+export type RecordOut = S["RecordOut"];
+export type DataStatus = S["DataOut"];

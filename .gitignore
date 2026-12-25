@@ -1,3 +1,11 @@
-collector/collector/kspo_korea_facility_info.raw.json
+data/raw/kspo_korea_facility_info.raw.json
 supabaseKey*.txt
 .env*
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+.next/
+!.env.example

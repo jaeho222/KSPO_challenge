@@ -1,0 +1,49 @@
+{
+  "queries": 544,
+  "results": 7187,
+  "violations": 0,
+  "cases": {
+    "60대, 무릎, 평일 오전": {
+      "regions": 78,
+      "with_results": 1.0,
+      "median_results": 23.0,
+      "age_not_written": 0.9047
+    },
+    "어린이, 주말": {
+      "regions": 78,
+      "with_results": 0.9487,
+      "median_results": 21.5,
+      "age_not_written": 0.6378
+    },
+    "수영, 저녁": {
+      "regions": 77,
+      "with_results": 0.7143,
+      "median_results": 1,
+      "age_not_written": 0.427
+    },
+    "10만원 이하, 태권도 제외": {
+      "regions": 78,
+      "with_results": 0.9615,
+      "median_results": 11.5,
+      "age_not_written": 0.7573
+    },
+    "장애인 이용권, 시각": {
+      "regions": 78,
+      "with_results": 0.9744,
+      "median_results": 25.5,
+      "age_not_written": 0.9802
+    },
+    "입문, 유연성": {
+      "regions": 77,
+      "with_results": 1.0,
+      "median_results": 68,
+      "age_not_written": 0.8192
+    },
+    "70대 이상, 균형": {
+      "regions": 78,
+      "with_results": 1.0,
+      "median_results": 67.0,
+      "age_not_written": 0.8641
+    }
+  }
+}

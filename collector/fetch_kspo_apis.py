@@ -11,8 +11,8 @@
 3. 터미널에서 실행:
    pip install requests
    python fetch_kspo_apis.py
-4. collector/ 폴더 안에 API별로 파일이 각각 생성됨
-   예: collector/kspo_facilities.json, collector/kspo_courses.json ...
+4. data/raw/ 폴더 안에 API별로 파일이 각각 생성됨
+   예: data/raw/kspo_facilities.json, data/raw/kspo_courses.json ...
 """
 
 import requests
@@ -26,7 +26,7 @@ SERVICE_KEY = os.environ.get("KSPO_SERVICE_KEY", "")
 ROWS_PER_PAGE = 1000
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_DIR = os.path.join(SCRIPT_DIR, "collector")
+OUTPUT_DIR = os.path.join(SCRIPT_DIR, "..", "data", "raw")
 
 
 # ============================================================
@@ -34,7 +34,7 @@ OUTPUT_DIR = os.path.join(SCRIPT_DIR, "collector")
 # ============================================================
 APIS = [
     {
-        "name": "kspo_health_video_ALL_LIST",  # -> collector/kspo_facilities.json
+        "name": "kspo_health_video_ALL_LIST",  # -> data/raw/kspo_facilities.json
         "endpoint": "https://apis.data.go.kr/B551014/SRVC_TODZ_VDO_PKG/TODZ_VDO_VIEW_ALL_LIST_I",
         "extra_params": {},  # city_cd, local_cd, main_event_cd 등은 필수 아니라 비워둠
     },
